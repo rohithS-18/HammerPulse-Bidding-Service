@@ -1,4 +1,4 @@
-package HammerPulse.bidding_service;
+package com.hammerpulse.bidding;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
