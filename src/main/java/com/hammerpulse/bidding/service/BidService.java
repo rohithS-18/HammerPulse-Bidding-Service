@@ -6,7 +6,7 @@ import com.hammerpulse.bidding.dto.BidDto;
 import com.hammerpulse.bidding.dto.WinnerDetails;
 import com.hammerpulse.bidding.entity.Bid;
 import com.hammerpulse.bidding.exception.InValidBidException;
-import com.hammerpulse.bidding.kafka.consumer.BidEventProducer;
+import com.hammerpulse.bidding.kafka.service.BidEventProducer;
 import com.hammerpulse.bidding.mapper.BidMapper;
 import com.hammerpulse.bidding.repo.BidRepo;
 import lombok.extern.slf4j.Slf4j;

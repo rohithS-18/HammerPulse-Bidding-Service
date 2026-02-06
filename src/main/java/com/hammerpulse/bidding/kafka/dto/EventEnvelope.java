@@ -1,4 +1,4 @@
-package com.hammerpulse.bidding.kafka.dto;
+    package com.hammerpulse.bidding.kafka.dto;
 
 
 import lombok.AllArgsConstructor;

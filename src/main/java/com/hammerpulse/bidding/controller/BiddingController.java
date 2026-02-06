@@ -2,6 +2,7 @@ package com.hammerpulse.bidding.controller;
 
 import com.hammerpulse.bidding.dto.BidDto;
 import com.hammerpulse.bidding.dto.WinnerDetails;
+import com.hammerpulse.bidding.kafka.service.BidEventProducer;
 import com.hammerpulse.bidding.service.BidService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,6 +14,8 @@ import org.springframework.web.bind.annotation.*;
 public class BiddingController {
     @Autowired
     private BidService bidService;
+    @Autowired
+    private BidEventProducer bidEventProducer;
 
     @PostMapping("/bid")
     public ResponseEntity<BidDto> bid(@RequestBody BidDto bid){
@@ -23,6 +26,12 @@ public class BiddingController {
     @GetMapping("/getFinalAuctionDetails/{id}")
     public ResponseEntity<WinnerDetails> getFinalAuctionDetails(@PathVariable("id") int auctionId){
         return ResponseEntity.ok(bidService.getFinalAuctionDetails(auctionId));
+    }
+
+    @GetMapping("/dummyBid")
+    public ResponseEntity<?> publishDummyBid(){
+        bidEventProducer.publishdummyBidCreated();
+        return ResponseEntity.ok("success");
     }
 
 }

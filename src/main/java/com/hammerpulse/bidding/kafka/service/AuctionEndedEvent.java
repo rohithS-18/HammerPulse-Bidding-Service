@@ -1,4 +1,4 @@
-package com.hammerpulse.bidding.kafka.consumer;
+package com.hammerpulse.bidding.kafka.service;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

@@ -1,4 +1,4 @@
-package com.hammerpulse.bidding.kafka.consumer;
+package com.hammerpulse.bidding.kafka.service;
 
 import com.hammerpulse.bidding.dto.BidDto;
 import com.hammerpulse.bidding.kafka.dto.BidCreatedEvent;
@@ -10,6 +10,7 @@ import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
+import java.time.OffsetDateTime;
 import java.util.UUID;
 
 @Slf4j
@@ -25,6 +26,14 @@ public class BidEventProducer {
         EventEnvelope bidCreatedEvent=createEvent("BID_CREATED",bidMapper.toBidEvent(bid));
         kafkaTemplate.send("bid-events",bidCreatedEvent);
         log.info("Succesfully published event for bid created");
+    }
+
+    public void publishdummyBidCreated(){
+        log.info("Received request for publishing bid created for dummy bid ");
+        BidCreatedEvent dummyBid=new BidCreatedEvent(111,0.0,0,0, OffsetDateTime.now());
+        EventEnvelope bidCreatedEvent=createEvent("BID_CREATED",dummyBid);
+        kafkaTemplate.send("bid-events",bidCreatedEvent);
+        log.info("Succesfully published event for dummy bid created");
     }
 
     public <T> EventEnvelope <T> createEvent(String eventType,T data){

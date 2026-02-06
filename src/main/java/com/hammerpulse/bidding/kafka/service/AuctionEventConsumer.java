@@ -1,4 +1,4 @@
-package com.hammerpulse.bidding.kafka.consumer;
+package com.hammerpulse.bidding.kafka.service;
 
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.hammerpulse.bidding.kafka.dto.AuctionStartedEvent;
@@ -62,7 +62,31 @@ public class AuctionEventConsumer {
                 ack.acknowledge();
             }
         }catch(Exception e){
-            log.error("Error while consuming auction started ",e);
+            log.error("Error while consuming auction ended ",e);
+        }
+    }
+
+    @KafkaListener(topics="auction-events", groupId = "auction-service")
+    public void consumeAuctionCancelled(EventEnvelope<AuctionStartedEvent> event, Acknowledgment ack){
+        try{
+            if(event.getEventType().equals("AUCTION_CANCELLED")) {
+                log.info("Received Auction cancel event");
+                ObjectMapper objectMapper = new ObjectMapper().registerModule(new JavaTimeModule());
+                ;
+                AuctionEndedEvent auctionDetails =
+                        objectMapper.convertValue(
+                                event.getData(), AuctionEndedEvent.class
+                        );
+                Long auctionId = auctionDetails.getAuctionId();
+                log.info("Remove auction details from redis for auction " + auctionId);
+                redisService.set("auction:" + auctionId + ":status", "cancelled");
+                redisService.remove("auction:" + auctionId + ":minIncrement");
+                redisService.remove("auction:" + auctionId + ":StartingPrice");
+                redisService.remove("auction:" + auctionId + ":highestBidKey");
+                ack.acknowledge();
+            }
+        }catch(Exception e){
+            log.error("Error while consuming auction cancelled ",e);
         }
     }
 }
